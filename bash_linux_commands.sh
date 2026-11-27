@@ -295,10 +295,18 @@ zip <zip_name> <source_file>   # Create a zip file with name and zip the source 
 
 
 
-useradd <username>   # Create a new user
-passwd <username>    # Set a password for that user
+useradd <username>   # Create a new user, users are created under /etc/passwd file. This is a command to simply create users, but it doesn't creates home directory for user and doesn't contains other details. Useful when using it in scripts.
+adduser <username>   # Creates a user along with home directory and other details like name, phone number etc
+passwd <username>    # Set a password for that user, Password is stored in /etc/shadow file but it is in encrypted format and you can't decrypt it
+chage -M 90 <username> # Set the password rotation for every 90 days
+passwd -l <username> # Lock the user
+passwd -u <username> # Unlock the user
 userdel <username>   # Delete the user
 getent group <username> # Check if user exists or not
+
+
+groupadd <groupname> # Create a new group, group is created under /etc/group file so you can check from there.
+usermod -aG <groupname> <username>  # Add a user to a group
 
 
 lsof   # List all the open files by either any process, or user
