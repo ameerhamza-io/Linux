@@ -305,3 +305,13 @@ lsof   # List all the open files by either any process, or user
 lsof -u <username>   # List all the open files by user
 
 
+
+
+
+
+## Network related commands
+nslookup <domain>   # To get the IP of domain
+netstat     # To check all the ports currently open and listening
+
+
+
